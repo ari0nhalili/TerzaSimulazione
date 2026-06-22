@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Line Quality Sentinel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <span class="system-pill">Electronic line QA</span>
+                <h1>Line Quality Sentinel</h1>
+                <p>
+                    Valuta in anticipo il rischio di difetto critico su un lotto di componenti elettronici
+                    usando dati di linea, materiale, macchina e processo.
+                </p>
+            </div>
+
+            <div class="wafer-stage" aria-hidden="true">
+                <div class="wafer">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="trace trace-a"></div>
+                <div class="trace trace-b"></div>
+                <div class="trace trace-c"></div>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <span>API</span>
+                    <strong id="apiStatus">checking</strong>
+                </div>
+                <div>
+                    <span>Target</span>
+                    <strong>difetto critico</strong>
+                </div>
+                <div>
+                    <span>Input</span>
+                    <strong>23 segnali</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="command-strip">
+            <div>
+                <h2>Scenario lotto</h2>
+                <p>Carica un caso dimostrativo o compila manualmente i parametri del processo.</p>
+            </div>
+            <div class="quick-actions">
+                <button type="button" id="stablePreset">Lotto stabile</button>
+                <button type="button" id="riskPreset">Lotto critico</button>
+                <button type="button" id="invalidPreset">Test errore</button>
+            </div>
+        </section>
+
+        <section class="workspace-grid">
+            <form id="predictForm" class="input-board" novalidate>
+                <div class="board-header">
+                    <div>
+                        <span class="section-kicker">Input produzione</span>
+                        <h2>Parametri del lotto</h2>
+                    </div>
+                    <button class="reset-btn" type="button" id="resetForm">Reset</button>
+                </div>
+
+                <div id="formSections" class="form-sections"></div>
+
+                <div id="validationBox" class="validation-box">
+                    Carica un preset o compila tutti i campi richiesti.
+                </div>
+
+                <div class="form-footer">
+                    <button class="submit-btn" type="submit" id="submitButton">
+                        <span></span>
+                        Analizza difetto
+                    </button>
+                    <button class="json-btn" type="button" id="copyJson">Copia JSON</button>
+                </div>
+            </form>
+
+            <aside class="result-board">
+                <div class="board-header">
+                    <div>
+                        <span class="section-kicker">Risposta modello</span>
+                        <h2>Esito controllo</h2>
+                    </div>
+                    <span id="resultBadge" class="result-badge">standby</span>
+                </div>
+
+                <div class="score-module" id="scoreModule">
+                    <div class="score-ring">
+                        <strong id="probabilityValue">--</strong>
+                        <span>probabilita</span>
+                    </div>
+                    <div class="score-text">
+                        <h3 id="predictionValue">Nessuna analisi</h3>
+                        <p id="actionValue">Invia i dati del lotto per ottenere la valutazione del rischio.</p>
+                    </div>
+                </div>
+
+                <div class="result-metrics">
+                    <div>
+                        <span>Soglia</span>
+                        <strong id="thresholdValue">--</strong>
+                    </div>
+                    <div>
+                        <span>Decisione</span>
+                        <strong id="decisionValue">--</strong>
+                    </div>
+                </div>
+
+                <div class="json-panel">
+                    <div>
+                        <span>Payload / Response</span>
+                        <button type="button" id="showPayload">Mostra payload</button>
+                    </div>
+                    <pre id="jsonOutput">La risposta JSON comparira qui.</pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+</body>
+</html>
